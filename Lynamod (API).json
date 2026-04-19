@@ -1,0 +1,969 @@
+{
+  "224": {
+    "inputs": {
+      "clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "type": "wan",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load CLIP"
+    }
+  },
+  "225": {
+    "inputs": {
+      "vae_name": "wan_2.1_vae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "226": {
+    "inputs": {
+      "unet_name": "wan2.2_animate_14B_bf16.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "255": {
+    "inputs": {
+      "shift": 8,
+      "model": [
+        "315",
+        0
+      ]
+    },
+    "class_type": "ModelSamplingSD3",
+    "_meta": {
+      "title": "Shift"
+    }
+  },
+  "269": {
+    "inputs": {
+      "samples": [
+        "387",
+        0
+      ],
+      "vae": [
+        "225",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "314": {
+    "inputs": {
+      "lora_name": "wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors",
+      "strength_model": 1,
+      "model": [
+        "226",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "Load LoRA"
+    }
+  },
+  "315": {
+    "inputs": {
+      "lora_name": "wan2.2_animate_14B_relight_lora_bf16.safetensors",
+      "strength_model": 1,
+      "model": [
+        "314",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "Load LoRA"
+    }
+  },
+  "317": {
+    "inputs": {
+      "clip_name": "clip_vision_h.safetensors"
+    },
+    "class_type": "CLIPVisionLoader",
+    "_meta": {
+      "title": "Load CLIP Vision"
+    }
+  },
+  "324": {
+    "inputs": {
+      "seed": 966560503369803,
+      "steps": 4,
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "255",
+        0
+      ],
+      "positive": [
+        "370",
+        0
+      ],
+      "negative": [
+        "370",
+        1
+      ],
+      "latent_image": [
+        "370",
+        2
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "326": {
+    "inputs": {
+      "crop": "center",
+      "clip_vision": [
+        "317",
+        0
+      ],
+      "image": [
+        "537",
+        0
+      ]
+    },
+    "class_type": "CLIPVisionEncode",
+    "_meta": {
+      "title": "CLIP Vision Encode"
+    }
+  },
+  "365": {
+    "inputs": {
+      "keep_model_loaded": false,
+      "individual_objects": false,
+      "sam2_model": [
+        "452",
+        0
+      ],
+      "image": [
+        "397",
+        0
+      ],
+      "bboxes": [
+        "451",
+        3
+      ]
+    },
+    "class_type": "Sam2Segmentation",
+    "_meta": {
+      "title": "Sam2Segmentation"
+    }
+  },
+  "367": {
+    "inputs": {
+      "block_size": 32,
+      "device": "gpu",
+      "masks": [
+        "457",
+        0
+      ]
+    },
+    "class_type": "BlockifyMask",
+    "_meta": {
+      "title": "Blockify Mask"
+    }
+  },
+  "368": {
+    "inputs": {
+      "color": "0, 0, 0",
+      "device": "gpu",
+      "image": [
+        "397",
+        0
+      ],
+      "mask": [
+        "367",
+        0
+      ]
+    },
+    "class_type": "DrawMaskOnImage",
+    "_meta": {
+      "title": "Draw Mask On Image"
+    }
+  },
+  "370": {
+    "inputs": {
+      "width": [
+        "530",
+        10
+      ],
+      "height": [
+        "530",
+        11
+      ],
+      "length": [
+        "383",
+        0
+      ],
+      "batch_size": 1,
+      "continue_motion_max_frames": 4097,
+      "video_frame_offset": 0,
+      "positive": [
+        "552",
+        0
+      ],
+      "negative": [
+        "553",
+        0
+      ],
+      "vae": [
+        "225",
+        0
+      ],
+      "clip_vision_output": [
+        "326",
+        0
+      ],
+      "reference_image": [
+        "537",
+        0
+      ],
+      "face_video": [
+        "451",
+        1
+      ],
+      "pose_video": [
+        "456",
+        0
+      ],
+      "background_video": [
+        "368",
+        0
+      ],
+      "character_mask": [
+        "367",
+        0
+      ]
+    },
+    "class_type": "WanAnimateToVideo",
+    "_meta": {
+      "title": "WanAnimateToVideo"
+    }
+  },
+  "383": {
+    "inputs": {
+      "value": [
+        "530",
+        2
+      ]
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "Video Length In Frames (auto generated)"
+    }
+  },
+  "387": {
+    "inputs": {
+      "trim_amount": [
+        "370",
+        3
+      ],
+      "samples": [
+        "324",
+        0
+      ]
+    },
+    "class_type": "TrimVideoLatent",
+    "_meta": {
+      "title": "TrimVideoLatent"
+    }
+  },
+  "389": {
+    "inputs": {
+      "batch_index": [
+        "370",
+        4
+      ],
+      "length": 4096,
+      "image": [
+        "269",
+        0
+      ]
+    },
+    "class_type": "ImageFromBatch",
+    "_meta": {
+      "title": "ImageFromBatch"
+    }
+  },
+  "397": {
+    "inputs": {
+      "image": [
+        "412",
+        0
+      ]
+    },
+    "class_type": "ImagePass",
+    "_meta": {
+      "title": "ImagePass"
+    }
+  },
+  "412": {
+    "inputs": {
+      "upscale_method": "lanczos",
+      "width": [
+        "530",
+        10
+      ],
+      "height": [
+        "530",
+        11
+      ],
+      "crop": "center",
+      "image": [
+        "531",
+        0
+      ]
+    },
+    "class_type": "ImageScale",
+    "_meta": {
+      "title": "Upscale Image"
+    }
+  },
+  "431": {
+    "inputs": {
+      "person_index": 0,
+      "pose_kps": [
+        "433",
+        1
+      ]
+    },
+    "class_type": "FaceMaskFromPoseKeypoints",
+    "_meta": {
+      "title": "Face Mask From Pose Keypoints"
+    }
+  },
+  "433": {
+    "inputs": {
+      "detect_hand": "disable",
+      "detect_body": "disable",
+      "detect_face": "enable",
+      "resolution": 512,
+      "bbox_detector": "yolox_l.onnx",
+      "pose_estimator": "dw-ll_ucoco_384_bs5.torchscript.pt",
+      "scale_stick_for_xinsr_cn": "disable",
+      "image": [
+        "537",
+        0
+      ]
+    },
+    "class_type": "DWPreprocessor",
+    "_meta": {
+      "title": "DWPose Estimator"
+    }
+  },
+  "451": {
+    "inputs": {
+      "width": [
+        "530",
+        10
+      ],
+      "height": [
+        "530",
+        11
+      ],
+      "face_padding": 0,
+      "model": [
+        "455",
+        0
+      ],
+      "images": [
+        "397",
+        0
+      ]
+    },
+    "class_type": "PoseAndFaceDetection",
+    "_meta": {
+      "title": "Pose and Face Detection"
+    }
+  },
+  "452": {
+    "inputs": {
+      "model": "sam2.1_hiera_base_plus.safetensors",
+      "segmentor": "video",
+      "device": "cuda",
+      "precision": "fp16"
+    },
+    "class_type": "DownloadAndLoadSAM2Model",
+    "_meta": {
+      "title": "(Down)Load SAM2Model"
+    }
+  },
+  "455": {
+    "inputs": {
+      "vitpose_model": "vitpose_h_wholebody_model.onnx",
+      "yolo_model": "yolov10m.onnx",
+      "onnx_device": "CUDAExecutionProvider"
+    },
+    "class_type": "OnnxDetectionModelLoader",
+    "_meta": {
+      "title": "ONNX Detection Model Loader"
+    }
+  },
+  "456": {
+    "inputs": {
+      "width": [
+        "530",
+        10
+      ],
+      "height": [
+        "530",
+        11
+      ],
+      "retarget_padding": 16,
+      "body_stick_width": -1,
+      "hand_stick_width": -1,
+      "draw_head": "True",
+      "pose_data": [
+        "451",
+        0
+      ]
+    },
+    "class_type": "DrawViTPose",
+    "_meta": {
+      "title": "Draw ViT Pose"
+    }
+  },
+  "457": {
+    "inputs": {
+      "expand": [
+        "530",
+        4
+      ],
+      "incremental_expandrate": 0.5,
+      "tapered_corners": true,
+      "flip_input": false,
+      "blur_radius": 4,
+      "lerp_alpha": 1,
+      "decay_factor": 1,
+      "fill_holes": false,
+      "mask": [
+        "365",
+        0
+      ]
+    },
+    "class_type": "GrowMaskWithBlur",
+    "_meta": {
+      "title": "Grow Mask With Blur"
+    }
+  },
+  "462": {
+    "inputs": {
+      "frame_rate": 16,
+      "loop_count": 0,
+      "filename_prefix": "video/Influe",
+      "format": "video/h264-mp4",
+      "pix_fmt": "yuv420p",
+      "crf": 19,
+      "save_metadata": false,
+      "trim_to_audio": false,
+      "pingpong": false,
+      "save_output": false,
+      "images": [
+        "539",
+        0
+      ],
+      "audio": [
+        "531",
+        2
+      ]
+    },
+    "class_type": "VHS_VideoCombine",
+    "_meta": {
+      "title": "Video Combine 🎥🅥🅗🅢"
+    }
+  },
+  "474": {
+    "inputs": {
+      "pixels": [
+        "539",
+        0
+      ],
+      "vae": [
+        "225",
+        0
+      ]
+    },
+    "class_type": "VAEEncode",
+    "_meta": {
+      "title": "VAE Encode"
+    }
+  },
+  "479": {
+    "inputs": {
+      "unet_name": "wan2.2_t2v_low_noise_14B_fp16.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "480": {
+    "inputs": {
+      "seed": 277291847308303,
+      "steps": 4,
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 0.13,
+      "model": [
+        "479",
+        0
+      ],
+      "positive": [
+        "499",
+        0
+      ],
+      "negative": [
+        "553",
+        0
+      ],
+      "latent_image": [
+        "483",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "481": {
+    "inputs": {
+      "samples": [
+        "480",
+        0
+      ],
+      "vae": [
+        "225",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "483": {
+    "inputs": {
+      "samples": [
+        "387",
+        0
+      ],
+      "mask": [
+        "527",
+        0
+      ]
+    },
+    "class_type": "SetLatentNoiseMask",
+    "_meta": {
+      "title": "Set Latent Noise Mask"
+    }
+  },
+  "485": {
+    "inputs": {
+      "ckpt_name": "rife49.pth",
+      "clear_cache_after_n_frames": 5,
+      "multiplier": 2,
+      "fast_mode": false,
+      "ensemble": true,
+      "scale_factor": 1,
+      "dtype": "float32",
+      "torch_compile": false,
+      "batch_size": 1,
+      "frames": [
+        "481",
+        0
+      ]
+    },
+    "class_type": "RIFE VFI",
+    "_meta": {
+      "title": "RIFE VFI (recommend rife4.25+)"
+    }
+  },
+  "499": {
+    "inputs": {
+      "text": "Natural skin textures with visible peach fuzz, natural shadows",
+      "clip": [
+        "224",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Positive Prompt"
+    }
+  },
+  "502": {
+    "inputs": {
+      "frame_rate": 16,
+      "loop_count": 0,
+      "filename_prefix": "video/Influe",
+      "format": "video/h264-mp4",
+      "pix_fmt": "yuv420p",
+      "crf": 19,
+      "save_metadata": false,
+      "trim_to_audio": false,
+      "pingpong": false,
+      "save_output": false,
+      "images": [
+        "481",
+        0
+      ],
+      "audio": [
+        "531",
+        2
+      ]
+    },
+    "class_type": "VHS_VideoCombine",
+    "_meta": {
+      "title": "Video Combine 🎥🅥🅗🅢"
+    }
+  },
+  "504": {
+    "inputs": {
+      "frame_rate": 32,
+      "loop_count": 0,
+      "filename_prefix": "video/Influe",
+      "format": "video/h264-mp4",
+      "pix_fmt": "yuv420p",
+      "crf": 19,
+      "save_metadata": false,
+      "trim_to_audio": false,
+      "pingpong": false,
+      "save_output": true,
+      "images": [
+        "485",
+        0
+      ],
+      "audio": [
+        "531",
+        2
+      ]
+    },
+    "class_type": "VHS_VideoCombine",
+    "_meta": {
+      "title": "Final video"
+    }
+  },
+  "516": {
+    "inputs": {
+      "keep_model_loaded": false,
+      "individual_objects": false,
+      "sam2_model": [
+        "452",
+        0
+      ],
+      "image": [
+        "397",
+        0
+      ],
+      "bboxes": [
+        "451",
+        4
+      ]
+    },
+    "class_type": "Sam2Segmentation",
+    "_meta": {
+      "title": "Get Face Masks"
+    }
+  },
+  "527": {
+    "inputs": {
+      "mask": [
+        "516",
+        0
+      ]
+    },
+    "class_type": "InvertMask",
+    "_meta": {
+      "title": "InvertMask"
+    }
+  },
+  "530": {
+    "inputs": {
+      "img_url": "",
+      "video_url": "",
+      "total_frames": 81,
+      "skip_first_frames": 0,
+      "mask_width": 10,
+      "frame_rate": 16,
+      "positive_prompt": "",
+      "negative_prompt": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走",
+      "seed": 487235177585782,
+      "face_only": false,
+      "width": 720,
+      "height": 1280
+    },
+    "class_type": "API_Input_Panel",
+    "_meta": {
+      "title": "Input Panel"
+    }
+  },
+  "531": {
+    "inputs": {
+      "video": [
+        "554",
+        0
+      ],
+      "force_rate": [
+        "530",
+        5
+      ],
+      "custom_width": [
+        "530",
+        10
+      ],
+      "custom_height": [
+        "530",
+        11
+      ],
+      "frame_load_cap": [
+        "530",
+        2
+      ],
+      "skip_first_frames": [
+        "530",
+        3
+      ],
+      "select_every_nth": 1,
+      "format": "AnimateDiff"
+    },
+    "class_type": "VHS_LoadVideoPath",
+    "_meta": {
+      "title": "Load Video (Path) 🎥🅥🅗🅢"
+    }
+  },
+  "532": {
+    "inputs": {
+      "image": "",
+      "keep_alpha_channel": false,
+      "output_mode": false
+    },
+    "class_type": "LoadImageFromUrl",
+    "_meta": {
+      "title": "Load Image From URL"
+    }
+  },
+  "533": {
+    "inputs": {
+      "image": [
+        "530",
+        0
+      ],
+      "keep_alpha_channel": false,
+      "output_mode": false
+    },
+    "class_type": "LoadImageFromUrl",
+    "_meta": {
+      "title": "Load Image From URL"
+    }
+  },
+  "534": {
+    "inputs": {
+      "threshold": 0.95,
+      "source_name": "Video Input",
+      "image": [
+        "531",
+        0
+      ]
+    },
+    "class_type": "NSFW_Image_Checker",
+    "_meta": {
+      "title": "NSFW Image Checker"
+    }
+  },
+  "535": {
+    "inputs": {
+      "text": [
+        "534",
+        1
+      ]
+    },
+    "class_type": "ShowText|pysssss",
+    "_meta": {
+      "title": "Video result"
+    }
+  },
+  "537": {
+    "inputs": {
+      "threshold": 0.95,
+      "source_name": "Image Input",
+      "image": [
+        "533",
+        0
+      ]
+    },
+    "class_type": "NSFW_Image_Checker",
+    "_meta": {
+      "title": "NSFW Image Checker"
+    }
+  },
+  "538": {
+    "inputs": {
+      "text": [
+        "537",
+        1
+      ]
+    },
+    "class_type": "ShowText|pysssss",
+    "_meta": {
+      "title": "Video result"
+    }
+  },
+  "539": {
+    "inputs": {
+      "threshold": 0.95,
+      "source_name": "Video Input",
+      "image": [
+        "389",
+        0
+      ]
+    },
+    "class_type": "NSFW_Image_Checker",
+    "_meta": {
+      "title": "NSFW Image Checker"
+    }
+  },
+  "540": {
+    "inputs": {
+      "text": [
+        "539",
+        1
+      ]
+    },
+    "class_type": "ShowText|pysssss",
+    "_meta": {
+      "title": "Video result"
+    }
+  },
+  "541": {
+    "inputs": {
+      "face_only": [
+        "530",
+        9
+      ],
+      "bboxes_body": [
+        "451",
+        3
+      ],
+      "bboxes_face": [
+        "451",
+        4
+      ]
+    },
+    "class_type": "API_BBox_Switch",
+    "_meta": {
+      "title": "BBoxes Switch"
+    }
+  },
+  "548": {
+    "inputs": {
+      "frame_rate": [
+        "530",
+        5
+      ],
+      "loop_count": 0,
+      "filename_prefix": "Vitpose",
+      "format": "video/h264-mp4",
+      "pix_fmt": "yuv420p",
+      "crf": 19,
+      "save_metadata": false,
+      "trim_to_audio": false,
+      "pingpong": false,
+      "save_output": false,
+      "images": [
+        "368",
+        0
+      ]
+    },
+    "class_type": "VHS_VideoCombine",
+    "_meta": {
+      "title": "Video Combine 🎥🅥🅗🅢"
+    }
+  },
+  "550": {
+    "inputs": {
+      "frame_rate": [
+        "530",
+        5
+      ],
+      "loop_count": 0,
+      "filename_prefix": "Vitpose",
+      "format": "video/h264-mp4",
+      "pix_fmt": "yuv420p",
+      "crf": 19,
+      "save_metadata": false,
+      "trim_to_audio": false,
+      "pingpong": false,
+      "save_output": false,
+      "images": [
+        "456",
+        0
+      ]
+    },
+    "class_type": "VHS_VideoCombine",
+    "_meta": {
+      "title": "Video Combine 🎥🅥🅗🅢"
+    }
+  },
+  "552": {
+    "inputs": {
+      "text": [
+        "530",
+        6
+      ],
+      "clip": [
+        "224",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt)"
+    }
+  },
+  "553": {
+    "inputs": {
+      "text": [
+        "530",
+        7
+      ],
+      "clip": [
+        "224",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt)"
+    }
+  },
+  "554": {
+    "inputs": {
+      "url": [
+        "530",
+        1
+      ]
+    },
+    "class_type": "API_Video_Downloader",
+    "_meta": {
+      "title": "Video Downloader"
+    }
+  }
+}
