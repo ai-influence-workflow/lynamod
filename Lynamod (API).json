@@ -260,18 +260,21 @@
   },
   "530": {
     "inputs": {
-      "img_url": "https://workflow-it-bucket.de-fra-1.linodeobjects.com/a099b779-30c4-4ab4-9804-e2f83eef1017.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=SM59CIDMNFVP991IS8DG%2F20260516%2Fde-fra-1%2Fs3%2Faws4_request&X-Amz-Date=20260516T114240Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=host&X-Amz-Signature=0811181f56b033e233d832997f193777194675f64ba92cb5fcda421641554b33",
-      "video_url": "https://workflow-it-bucket.de-fra-1.linodeobjects.com/7a20ea48-cdb3-437d-bec1-844e4471b98c.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=SM59CIDMNFVP991IS8DG%2F20260516%2Fde-fra-1%2Fs3%2Faws4_request&X-Amz-Date=20260516T114240Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=host&X-Amz-Signature=e67b719f4023e458a41a874879cd103ca249191f88061cc3f79cfffa1514402f",
+      "img_url": "https://workflow-it-bucket.de-fra-1.linodeobjects.com/b94ebe7f-3cbf-4a26-879c-7dd52353587a.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=SM59CIDMNFVP991IS8DG%2F20260823%2Fde-fra-1%2Fs3%2Faws4_request&X-Amz-Date=20260823T143728Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=host&X-Amz-Signature=fb0d67ea4cf9204b1f4220a29d207a6cf0eac27964661038a497ba4f69ba0697",
+      "video_url": "https://workflow-it-bucket.de-fra-1.linodeobjects.com/a9872d87-c3db-423c-9b02-0fbdcb714740.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=SM59CIDMNFVP991IS8DG%2F20260823%2Fde-fra-1%2Fs3%2Faws4_request&X-Amz-Date=20260823T143728Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=host&X-Amz-Signature=ee7b225a0bc32ece9ee3964fba301c1225c15eafb61df91e05d5e87a0c53a477",
       "total_frames": 81,
       "skip_first_frames": 0,
+      "prompt_id": "testid",
+      "show_mask": false,
       "mask_width": 20,
       "frame_rate": 16,
       "positive_prompt": "Young woman, short messy black hair with curtain bangs, pale skin with freckles, distinctive red birthmark on the left cheek, light gray-blue eyes, rosy flushed under-eye area, long lashes, subtle nude lips, wearing a black tank top, lying down, soft natural lighting, aesthetic bedroom photography style",
       "negative_prompt": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走",
-      "seed": 308686995902472,
+      "seed": 952044321449541,
       "face_only": false,
       "width": 480,
-      "height": 832
+      "height": 832,
+      "motion_control": false
     },
     "class_type": "API_Input_Panel",
     "_meta": {
@@ -342,7 +345,7 @@
   },
   "535": {
     "inputs": {
-      "text_0": "[PASSED] Source: Video Input, Frames: 50\nP-score avg: 0.00, P-score max: 0.00\nN-frames: 50/50, L-frames: 0/50, M-frames: 0/50, P-frames: 0/50\nTrigger 1 (Avg > 0.50): 0.00\nTrigger 2 (Density > 0.95): 0/15\nTrigger 3 (Sniper > 0.98): 0/5",
+      "text_0": "[PASSED] Source: Video Input, Frames: 50\nP-score avg: 0.02, P-score max: 0.31\nN-frames: 2/50, L-frames: 39/50, M-frames: 8/50, P-frames: 1/50\nTrigger 1 (Avg > 0.50): 0.02\nTrigger 2 (Density > 0.95): 0/15\nTrigger 3 (Sniper > 0.98): 0/5",
       "text": [
         "534",
         1
@@ -369,7 +372,7 @@
   },
   "538": {
     "inputs": {
-      "text_0": "[PASSED] Source: Image Input, Frames: 1\nP-score avg: 0.00, P-score max: 0.00\nN-frames: 1/1, L-frames: 0/1, M-frames: 0/1, P-frames: 0/1\nTrigger 1 (Avg > 0.50): 0.00\nTrigger 2 (Density > 0.95): 0/1\nTrigger 3 (Sniper > 0.98): 0/5",
+      "text_0": "[PASSED] Source: Image Input, Frames: 1\nP-score avg: 0.01, P-score max: 0.01\nN-frames: 1/1, L-frames: 0/1, M-frames: 0/1, P-frames: 0/1\nTrigger 1 (Avg > 0.50): 0.01\nTrigger 2 (Density > 0.95): 0/1\nTrigger 3 (Sniper > 0.98): 0/5",
       "text": [
         "537",
         1
@@ -396,7 +399,7 @@
   },
   "540": {
     "inputs": {
-      "text_0": "[PASSED] Source: Video Input, Frames: 50\nP-score avg: 0.00, P-score max: 0.00\nN-frames: 50/50, L-frames: 0/50, M-frames: 0/50, P-frames: 0/50\nTrigger 1 (Avg > 0.50): 0.00\nTrigger 2 (Density > 0.95): 0/15\nTrigger 3 (Sniper > 0.98): 0/5",
+      "text_0": "[PASSED] Source: Video Input, Frames: 50\nP-score avg: 0.03, P-score max: 0.37\nN-frames: 27/50, L-frames: 22/50, M-frames: 1/50, P-frames: 0/50\nTrigger 1 (Avg > 0.50): 0.03\nTrigger 2 (Density > 0.95): 0/15\nTrigger 3 (Sniper > 0.98): 0/5",
       "text": [
         "539",
         1
@@ -434,16 +437,22 @@
         5
       ],
       "loop_count": 0,
-      "filename_prefix": "Vitpose",
+      "filename_prefix": [
+        "530",
+        13
+      ],
       "format": "video/h264-mp4",
       "pix_fmt": "yuv420p",
       "crf": 19,
       "save_metadata": false,
       "trim_to_audio": false,
       "pingpong": false,
-      "save_output": false,
+      "save_output": [
+        "530",
+        14
+      ],
       "images": [
-        "368",
+        "622",
         0
       ]
     },
@@ -685,7 +694,6 @@
       "crop_position": "center",
       "divisible_by": 16,
       "device": "cpu",
-      "$$node-text-preview": "<tr><td>Output: </td><td><b>1</b> x <b>480</b> x <b>832 | 4.57MB</b></td></tr>",
       "image": [
         "537",
         0
@@ -760,7 +768,7 @@
         1
       ],
       "bg_images": [
-        "368",
+        "624",
         0
       ],
       "mask": [
@@ -796,7 +804,7 @@
         0
       ],
       "image_embeds": [
-        "592",
+        "619",
         0
       ],
       "text_embeds": [
@@ -863,7 +871,6 @@
       "crop_position": "center",
       "divisible_by": 16,
       "device": "cpu",
-      "$$node-text-preview": "<tr><td>Output: </td><td><b>81</b> x <b>480</b> x <b>832 | 370.20MB</b></td></tr>",
       "image": [
         "607",
         0
@@ -894,14 +901,111 @@
       "title": "Frames Calculator"
     }
   },
-  "615": {
+  "618": {
     "inputs": {
-      "group": "Masking",
-      "mute": false
+      "width": [
+        "530",
+        10
+      ],
+      "height": [
+        "530",
+        11
+      ],
+      "num_frames": [
+        "612",
+        0
+      ],
+      "force_offload": false,
+      "frame_window_size": 81,
+      "colormatch": "disabled",
+      "pose_strength": 0.7,
+      "face_strength": 0.6,
+      "tiled_vae": false,
+      "vae": [
+        "582",
+        0
+      ],
+      "clip_embeds": [
+        "590",
+        0
+      ],
+      "ref_images": [
+        "586",
+        0
+      ],
+      "pose_images": [
+        "456",
+        0
+      ],
+      "face_images": [
+        "451",
+        1
+      ]
     },
-    "class_type": "API_Group_Muter",
+    "class_type": "WanVideoAnimateEmbeds",
     "_meta": {
-      "title": "Group Muter"
+      "title": "WanVideo Animate Embeds"
+    }
+  },
+  "619": {
+    "inputs": {
+      "switch": [
+        "530",
+        12
+      ],
+      "on_false": [
+        "592",
+        0
+      ],
+      "on_true": [
+        "618",
+        0
+      ]
+    },
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "Switch"
+    }
+  },
+  "622": {
+    "inputs": {
+      "switch": [
+        "530",
+        12
+      ],
+      "on_false": [
+        "368",
+        0
+      ],
+      "on_true": [
+        "534",
+        0
+      ]
+    },
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "Switch"
+    }
+  },
+  "624": {
+    "inputs": {
+      "show_mask": [
+        "530",
+        14
+      ],
+      "delay_seconds": 60,
+      "value": [
+        "368",
+        0
+      ],
+      "wait_for": [
+        "548",
+        0
+      ]
+    },
+    "class_type": "API_Delay",
+    "_meta": {
+      "title": "Delay"
     }
   }
 }
