@@ -260,18 +260,18 @@
   },
   "530": {
     "inputs": {
-      "img_url": "https://workflow-it-bucket.de-fra-1.linodeobjects.com/4d57313d-0a1b-4728-a7ad-5a153a6c56f2.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=SM59CIDMNFVP991IS8DG%2F20260501%2Fde-fra-1%2Fs3%2Faws4_request&X-Amz-Date=20260501T113306Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=host&X-Amz-Signature=88dee1a54bf093dc1d826078c76d97b127573653caf827779906b23759b0f3ef",
-      "video_url": "https://workflow-it-bucket.de-fra-1.linodeobjects.com/dea0d82f-4fe2-409f-b4ce-ce0236dd7f85.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=SM59CIDMNFVP991IS8DG%2F20260501%2Fde-fra-1%2Fs3%2Faws4_request&X-Amz-Date=20260501T113306Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=host&X-Amz-Signature=ce30c536c53b742c0ca54274d170db72ba88e1c25713b889ec3d1124b6ef60d3",
-      "total_frames": 453,
+      "img_url": "https://workflow-it-bucket.de-fra-1.linodeobjects.com/a099b779-30c4-4ab4-9804-e2f83eef1017.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=SM59CIDMNFVP991IS8DG%2F20260516%2Fde-fra-1%2Fs3%2Faws4_request&X-Amz-Date=20260516T114240Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=host&X-Amz-Signature=0811181f56b033e233d832997f193777194675f64ba92cb5fcda421641554b33",
+      "video_url": "https://workflow-it-bucket.de-fra-1.linodeobjects.com/7a20ea48-cdb3-437d-bec1-844e4471b98c.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=SM59CIDMNFVP991IS8DG%2F20260516%2Fde-fra-1%2Fs3%2Faws4_request&X-Amz-Date=20260516T114240Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=host&X-Amz-Signature=e67b719f4023e458a41a874879cd103ca249191f88061cc3f79cfffa1514402f",
+      "total_frames": 81,
       "skip_first_frames": 0,
       "mask_width": 20,
-      "frame_rate": 30,
+      "frame_rate": 16,
       "positive_prompt": "Young woman, short messy black hair with curtain bangs, pale skin with freckles, distinctive red birthmark on the left cheek, light gray-blue eyes, rosy flushed under-eye area, long lashes, subtle nude lips, wearing a black tank top, lying down, soft natural lighting, aesthetic bedroom photography style",
       "negative_prompt": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走",
-      "seed": 302697172299484,
+      "seed": 308686995902472,
       "face_only": false,
-      "width": 720,
-      "height": 1280
+      "width": 480,
+      "height": 832
     },
     "class_type": "API_Input_Panel",
     "_meta": {
@@ -342,7 +342,7 @@
   },
   "535": {
     "inputs": {
-      "text_0": "[PASSED] Source: Video Input, Frames: 50\nP-score avg: 0.00, P-score max: 0.08\nN-frames: 50/50, L-frames: 0/50, M-frames: 0/50, P-frames: 0/50\nTrigger 1 (Avg > 0.50): 0.00\nTrigger 2 (Density > 0.95): 0/15\nTrigger 3 (Sniper > 0.98): 0/5",
+      "text_0": "[PASSED] Source: Video Input, Frames: 50\nP-score avg: 0.00, P-score max: 0.00\nN-frames: 50/50, L-frames: 0/50, M-frames: 0/50, P-frames: 0/50\nTrigger 1 (Avg > 0.50): 0.00\nTrigger 2 (Density > 0.95): 0/15\nTrigger 3 (Sniper > 0.98): 0/5",
       "text": [
         "534",
         1
@@ -396,7 +396,7 @@
   },
   "540": {
     "inputs": {
-      "text_0": "[PASSED] Source: Video Input, Frames: 50\nP-score avg: 0.00, P-score max: 0.03\nN-frames: 41/50, L-frames: 9/50, M-frames: 0/50, P-frames: 0/50\nTrigger 1 (Avg > 0.50): 0.00\nTrigger 2 (Density > 0.95): 0/15\nTrigger 3 (Sniper > 0.98): 0/5",
+      "text_0": "[PASSED] Source: Video Input, Frames: 50\nP-score avg: 0.00, P-score max: 0.00\nN-frames: 50/50, L-frames: 0/50, M-frames: 0/50, P-frames: 0/50\nTrigger 1 (Avg > 0.50): 0.00\nTrigger 2 (Density > 0.95): 0/15\nTrigger 3 (Sniper > 0.98): 0/5",
       "text": [
         "539",
         1
@@ -685,7 +685,7 @@
       "crop_position": "center",
       "divisible_by": 16,
       "device": "cpu",
-      "$$node-text-preview": "<tr><td>Output: </td><td><b>1</b> x <b>720</b> x <b>1280 | 10.55MB</b></td></tr>",
+      "$$node-text-preview": "<tr><td>Output: </td><td><b>1</b> x <b>480</b> x <b>832 | 4.57MB</b></td></tr>",
       "image": [
         "537",
         0
@@ -863,7 +863,7 @@
       "crop_position": "center",
       "divisible_by": 16,
       "device": "cpu",
-      "$$node-text-preview": "<tr><td>Output: </td><td><b>481</b> x <b>720</b> x <b>1280 | 5073.05MB</b></td></tr>",
+      "$$node-text-preview": "<tr><td>Output: </td><td><b>81</b> x <b>480</b> x <b>832 | 370.20MB</b></td></tr>",
       "image": [
         "607",
         0
@@ -892,6 +892,16 @@
     "class_type": "API_Frames_Calculator",
     "_meta": {
       "title": "Frames Calculator"
+    }
+  },
+  "615": {
+    "inputs": {
+      "group": "Masking",
+      "mute": false
+    },
+    "class_type": "API_Group_Muter",
+    "_meta": {
+      "title": "Group Muter"
     }
   }
 }
